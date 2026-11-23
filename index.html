@@ -65,13 +65,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // Pure: (company config, person) -> e-mail-safe HTML (tables + inline styles only). Reusable for M365 rollout later.
 // The whole shape sits bottom-right of the block, level with the logo.
 function renderSignature(c, p) {
-    const text = `font-family: Arial, Helvetica, sans-serif; color: ${NAVY}; font-size: 13px; line-height: 20px;`;
+    const text = `font-family: Arial, Helvetica, sans-serif; color: ${NAVY}; font-size: 13px; line-height: 20px; white-space: nowrap;`;
     const link = `color: ${NAVY}; text-decoration: none;`;
     const table = rows => `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tbody>${rows}</tbody></table>`;
     const img = (file, w, h, alt) => `<img src="${IMG_URL}${file}" width="${w}" height="${h}" alt="${esc(alt)}" style="display: block; border: 0;">`;
     const row = (html, style = text) => `<tr><td style="${style}">${html}</td></tr>`;
     const rows = [];
-    if (p.name) rows.push(row(esc(p.name), `font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 26px; font-weight: bold; color: ${NAVY};`));
+    if (p.name) rows.push(row(esc(p.name), `font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 26px; font-weight: bold; color: ${NAVY}; white-space: nowrap;`));
     if (p.title) rows.push(row(esc(p.title)));
     if (p.name || p.title) rows.push(row('&nbsp;', 'font-size: 0; line-height: 0; height: 12px;'));
     if (p.phone) rows.push(row(`<a href="tel:${esc(p.phone.replace(/[^+\d]/g, ''))}" style="${link}">${esc(p.phone)}</a>`));
@@ -79,7 +79,7 @@ function renderSignature(c, p) {
     rows.push(row(`<a href="https://${esc(c.web)}" style="${link}">${esc(c.web)}</a>`));
     rows.push(row(`<a href="https://${esc(c.web)}">${img(c.logo, c.logoW, c.logoH, c.label)}</a>`, 'padding-top: 18px;'));
     const shape = c.shape ? `<td width="40" style="width: 40px;"></td><td style="vertical-align: bottom;">${img(c.shape, c.shapeW, c.shapeH, '')}</td>` : '';
-    const body = `<tr><td>${table(`<tr><td style="vertical-align: top;">${table(rows.join(''))}</td>${shape}</tr>`)}</td></tr>`;
+    const body = `<tr><td>${table(`<tr><td width="${c.shape ? 240 : ''}" style="vertical-align: top;${c.shape ? ' width: 240px;' : ''}">${table(rows.join(''))}</td>${shape}</tr>`)}</td></tr>`;
     const legal = c.legal ? row(esc(c.legal), 'font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777; padding-top: 12px;') : '';
     return table(body + legal);
 }
