@@ -1,7 +1,7 @@
 {
   "companies": {
     "holding":     { "label": "Atenvia Holding",     "web": "atenvia.cz",             "logo": "logo-holding.png",     "logoW": 145, "logoH": 32, "shape": null,                    "shapeW": 0, "shapeH": 0,  "legal": "ATENVIA Holding a.s., Karla Engliše 3201/6, Smíchov, 150 00 Praha 5, IČO 29547628" },
-    "technology":  { "label": "Atenvia Technology",  "web": "atenvia-technology.cz",  "logo": "logo-technology.png",  "logoW": 143, "logoH": 48, "shape": "shape-technology.png",  "shapeW": 32, "shapeH": 32, "legal": "ATENVIA Technology s.r.o., Karla Engliše 3201/6, Smíchov, 150 00 Praha 5" },
+    "technology":  { "label": "Atenvia Technology",  "web": "atenvia-technology.cz",  "logo": "logo-technology.png",  "logoW": 143, "logoH": 48, "shape": "shape-technology.png",  "shapeW": 32, "shapeH": 32, "legal": "ATENVIA Technology s.r.o., Karla Engliše 3201/6, Smíchov, 150 00 Praha 5, IČO 12345678" },
     "energy":      { "label": "Atenvia Energy",      "web": "atenvia-energy.cz",      "logo": "logo-energy.png",      "logoW": 144, "logoH": 48, "shape": "shape-energy.png",      "shapeW": 32, "shapeH": 32, "legal": "ATENVIA Energy s.r.o., Karla Engliše 3201/6, Smíchov, 150 00 Praha 5, IČO 24367231" },
     "development": { "label": "Atenvia Development", "web": "atenvia-development.cz", "logo": "logo-development.png", "logoW": 141, "logoH": 48, "shape": "shape-development.png", "shapeW": 42, "shapeH": 32, "legal": "ATENVIA Development s.r.o., Karla Engliše 3201/6, Smíchov, 150 00 Praha 5, IČO 24367249" }
   },
