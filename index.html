@@ -56,22 +56,24 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Pure: (company config, person) -> e-mail-safe HTML (tables + inline styles only). Reusable for M365 rollout later.
-// Two columns when the company has a shape: the shape sits left of the name, like the bar on the business cards.
+// The shape sits top-right beside the name, cut off at its right edge; pre-cropped in the PNG (Outlook cannot clip).
 function renderSignature(c, p) {
     const text = `font-family: Arial, Helvetica, sans-serif; color: ${NAVY}; font-size: 13px; line-height: 20px;`;
     const link = `color: ${NAVY}; text-decoration: none;`;
+    const table = rows => `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tbody>${rows}</tbody></table>`;
     const img = (file, w, h, alt) => `<img src="${IMG_URL}${file}" width="${w}" height="${h}" alt="${esc(alt)}" style="display: block; border: 0;">`;
-    const side = html => c.shape ? `<td width="${c.shapeW + 12}" style="width: ${c.shapeW + 12}px; vertical-align: top;">${html}</td>` : '';
-    const row = (html, style = text, left = '') => `<tr>${side(left)}<td style="${style}">${html}</td></tr>`;
+    const row = (html, style = text) => `<tr><td style="${style}">${html}</td></tr>`;
     const rows = [];
     if (p.title) rows.push(row(esc(p.title)));
-    if (p.name) rows.push(row(esc(p.name), `font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 28px; font-weight: bold; color: ${NAVY}; padding-bottom: 12px;`, c.shape ? img(c.shape, c.shapeW, 28, '') : ''));
+    if (p.name) rows.push(row(esc(p.name), `font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 26px; font-weight: bold; color: ${NAVY}; padding-bottom: 12px;`));
     if (p.phone) rows.push(row(`<a href="tel:${esc(p.phone.replace(/[^+\d]/g, ''))}" style="${link}">${esc(p.phone)}</a>`));
     if (p.email) rows.push(row(`<a href="mailto:${esc(p.email)}" style="${link}">${esc(p.email)}</a>`));
     rows.push(row(`<a href="https://${esc(c.web)}" style="${link}">${esc(c.web)}</a>`));
     rows.push(row(`<a href="https://${esc(c.web)}">${img(c.logo, c.logoW, c.logoH, c.label)}</a>`, 'padding-top: 18px;'));
-    if (c.legal) rows.push(row(esc(c.legal), 'font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777; padding-top: 12px;'));
-    return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tbody>${rows.join('')}</tbody></table>`;
+    const shape = c.shape ? `<td width="40" style="width: 40px;"></td><td style="vertical-align: top;">${img(c.shape, c.shapeW, c.shapeH, '')}</td>` : '';
+    const body = `<tr><td>${table(`<tr><td style="vertical-align: top;">${table(rows.join(''))}</td>${shape}</tr>`)}</td></tr>`;
+    const legal = c.legal ? row(esc(c.legal), 'font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777; padding-top: 12px;') : '';
+    return table(body + legal);
 }
 
 let data, currentSignature = '';
