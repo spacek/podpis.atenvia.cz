@@ -4,55 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>E-mailový podpis – Atenvia</title>
+<title>Atenvia – e-mailový podpis</title>
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #21223f; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-    .container { background: #fff; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.3); max-width: 1100px; width: 100%; padding: 40px; }
-    h1 { color: #21223f; margin-bottom: 30px; text-align: center; font-family: Georgia, serif; font-size: 2rem; }
-    h2 { color: #21223f; margin-bottom: 20px; font-size: 1.2rem; }
-    .content-wrapper { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
-    @media (max-width: 768px) { .content-wrapper { grid-template-columns: 1fr; } .container { padding: 20px; } }
-    .form-section { padding: 20px; background: #f5f5f5; border-radius: 8px; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; margin-bottom: 6px; color: #555; font-weight: 500; }
-    input, select { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; background: #fff; }
-    input:focus, select:focus { outline: none; border-color: #21223f; }
-    #signaturePreview { padding: 24px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; overflow-x: auto; }
-    .button-group { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-    button { flex: 1; min-width: 140px; padding: 12px 20px; background: #21223f; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 500; cursor: pointer; }
+    body { font: 15px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #21223f; background: #f5f5f5; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    main { width: 100%; max-width: 900px; display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+    form { display: grid; gap: 8px; }
+    .logo { display: block; margin-bottom: 24px; }
+    fieldset { border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #e9e9ec; border-radius: 10px; margin-bottom: 8px; }
+    fieldset label { text-align: center; padding: 7px 4px; border-radius: 7px; cursor: pointer; color: #5c5d73; }
+    fieldset input { position: absolute; opacity: 0; }
+    fieldset label:has(:checked) { background: #fff; color: #21223f; box-shadow: 0 1px 2px rgba(33,34,63,.15); }
+    fieldset label:has(:focus-visible) { outline: 2px solid #21223f; }
+    form > input, select { width: 100%; padding: 10px 12px; font: inherit; color: inherit; background: #fff; border: 1px solid #dcdce1; border-radius: 8px; }
+    form > input:focus, select:focus { outline: none; border-color: #21223f; }
+    #preview { background: #fff; border-radius: 12px; padding: 40px; min-height: 300px; overflow-x: auto; }
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid #21223f; background: #21223f; color: #fff; cursor: pointer; }
     button:hover { background: #12132c; }
-    button.secondary { background: #6c757d; }
-    .hint { margin-top: 16px; color: #777; font-size: 13px; line-height: 1.5; }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #28a745; color: #fff; padding: 15px 20px; border-radius: 8px; display: none; }
-    .toast.show { display: block; }
+    button.ghost { background: none; border-color: transparent; color: #5c5d73; }
+    button.ghost:hover { color: #21223f; }
 </style>
 </head>
 <body>
-<div class="container">
-    <h1>E-mailový podpis Atenvia</h1>
-    <div class="content-wrapper">
-        <div class="form-section">
-            <h2>Údaje</h2>
-            <div class="form-group"><label for="company">Společnost</label><select id="company"></select></div>
-            <div class="form-group"><label for="person">Osoba</label><select id="person"></select></div>
-            <div class="form-group"><label for="name">Jméno a příjmení</label><input type="text" id="name" placeholder="Jan Novák"></div>
-            <div class="form-group"><label for="title">Pozice</label><input type="text" id="title" placeholder="projektový manažer"></div>
-            <div class="form-group"><label for="phone">Telefon</label><input type="tel" id="phone" placeholder="+420 123 456 789"></div>
-            <div class="form-group"><label for="email">E-mail</label><input type="email" id="email" placeholder="novak@atenvia.cz"></div>
+<main>
+    <form onsubmit="return false">
+        <img class="logo" src="img/logo-holding.png" width="109" height="24" alt="Atenvia">
+        <fieldset id="company" aria-label="Společnost"></fieldset>
+        <select id="person" aria-label="Osoba"></select>
+        <input type="text" id="name" placeholder="Jméno a příjmení" aria-label="Jméno a příjmení" autocomplete="name">
+        <input type="text" id="title" placeholder="Pozice" aria-label="Pozice" autocomplete="organization-title">
+        <input type="tel" id="phone" placeholder="Telefon" aria-label="Telefon" autocomplete="tel">
+        <input type="email" id="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email">
+    </form>
+    <section>
+        <div id="preview"></div>
+        <div class="actions">
+            <button id="copySig">Kopírovat podpis</button>
+            <button id="copyHtml" class="ghost">Kopírovat HTML</button>
         </div>
-        <div>
-            <h2>Náhled podpisu</h2>
-            <div id="signaturePreview"></div>
-            <div class="button-group">
-                <button id="copySig">Kopírovat podpis</button>
-                <button id="copyHtml" class="secondary">Kopírovat HTML kód</button>
-            </div>
-            <p class="hint">„Kopírovat podpis“ vložte (Ctrl/Cmd+V) do nastavení podpisu v Outlooku nebo Gmailu.</p>
-        </div>
-    </div>
-</div>
-<div id="toast" class="toast"></div>
+    </section>
+</main>
 
 <script>
 // ponytail: image URLs are baked into every copied signature and derived from where this page is served —
@@ -63,34 +56,36 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Pure: (company config, person) -> e-mail-safe HTML (tables + inline styles only). Reusable for M365 rollout later.
+// Two columns when the company has a shape: the shape sits left of the name, like the bar on the business cards.
 function renderSignature(c, p) {
-    const font = `font-family: Arial, Helvetica, sans-serif; color: ${NAVY};`;
+    const text = `font-family: Arial, Helvetica, sans-serif; color: ${NAVY}; font-size: 13px; line-height: 20px;`;
     const link = `color: ${NAVY}; text-decoration: none;`;
-    const row = html => `<tr><td style="${font} font-size: 13px; line-height: 20px;">${html}</td></tr>`;
+    const img = (file, w, h, alt) => `<img src="${IMG_URL}${file}" width="${w}" height="${h}" alt="${esc(alt)}" style="display: block; border: 0;">`;
+    const side = html => c.shape ? `<td width="${c.shapeW + 12}" style="width: ${c.shapeW + 12}px; vertical-align: top;">${html}</td>` : '';
+    const row = (html, style = text, left = '') => `<tr>${side(left)}<td style="${style}">${html}</td></tr>`;
     const rows = [];
     if (p.title) rows.push(row(esc(p.title)));
-    if (p.name) rows.push(`<tr><td style="font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 26px; font-weight: bold; color: ${NAVY}; padding-bottom: 12px;">${esc(p.name)}</td></tr>`);
+    if (p.name) rows.push(row(esc(p.name), `font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 28px; font-weight: bold; color: ${NAVY}; padding-bottom: 12px;`, c.shape ? img(c.shape, c.shapeW, 28, '') : ''));
     if (p.phone) rows.push(row(`<a href="tel:${esc(p.phone.replace(/[^+\d]/g, ''))}" style="${link}">${esc(p.phone)}</a>`));
     if (p.email) rows.push(row(`<a href="mailto:${esc(p.email)}" style="${link}">${esc(p.email)}</a>`));
     rows.push(row(`<a href="https://${esc(c.web)}" style="${link}">${esc(c.web)}</a>`));
-    const img = (file, w, h, alt) => `<img src="${IMG_URL}${file}" width="${w}" height="${h}" alt="${esc(alt)}" style="display: block; border: 0;">`;
-    const shape = c.shape ? `<td width="16" style="width: 16px;"></td><td style="vertical-align: middle;">${img(c.shape, c.shapeW, 28, '')}</td>` : '';
-    rows.push(`<tr><td style="padding-top: 18px;"><table cellpadding="0" cellspacing="0" border="0"><tbody><tr><td style="vertical-align: middle;"><a href="https://${esc(c.web)}">${img(c.logo, c.logoW, c.logoH, c.label)}</a></td>${shape}</tr></tbody></table></td></tr>`);
-    if (c.legal) rows.push(`<tr><td style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777; padding-top: 12px;">${esc(c.legal)}</td></tr>`);
+    rows.push(row(`<a href="https://${esc(c.web)}">${img(c.logo, c.logoW, c.logoH, c.label)}</a>`, 'padding-top: 18px;'));
+    if (c.legal) rows.push(row(esc(c.legal), 'font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777; padding-top: 12px;'));
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;"><tbody>${rows.join('')}</tbody></table>`;
 }
 
 let data, currentSignature = '';
 const fields = ['name', 'title', 'phone', 'email'];
+const company = () => document.querySelector('[name=company]:checked').value;
 
 function update() {
     const p = Object.fromEntries(fields.map(f => [f, $(f).value.trim()]));
-    currentSignature = renderSignature(data.companies[$('company').value], p);
-    $('signaturePreview').innerHTML = currentSignature;
+    currentSignature = renderSignature(data.companies[company()], p);
+    $('preview').innerHTML = currentSignature;
 }
 
 function fillPeople() {
-    const list = data.people.filter(p => p.company === $('company').value);
+    const list = data.people.filter(p => p.company === company());
     $('person').innerHTML = '<option value="">Vlastní údaje</option>' + list.map(p => `<option value="${data.people.indexOf(p)}">${esc(p.name)}</option>`).join('');
     update();
 }
@@ -101,37 +96,35 @@ function pickPerson() {
     update();
 }
 
-function showToast(message, ok = true) {
-    const t = $('toast');
-    t.textContent = message;
-    t.style.background = ok ? '#28a745' : '#dc3545';
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
+function flash(btn, ok) {
+    const label = btn.textContent;
+    btn.textContent = ok ? 'Zkopírováno' : 'Nepodařilo se';
+    setTimeout(() => btn.textContent = label, 1500);
 }
 
 // execCommand on a selection is still the most reliable way to get rich HTML into Outlook's signature editor.
 function copySignature() {
     const range = document.createRange();
-    range.selectNode($('signaturePreview').querySelector('table'));
+    range.selectNode($('preview').querySelector('table'));
     const sel = getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
     const ok = document.execCommand('copy');
     sel.removeAllRanges();
-    showToast(ok ? 'Podpis byl zkopírován!' : 'Nepodařilo se zkopírovat podpis', ok);
+    flash($('copySig'), ok);
 }
 
 fetch('data.json').then(r => r.json()).then(d => {
     data = d;
-    $('company').innerHTML = Object.entries(d.companies).map(([k, c]) => `<option value="${k}">${esc(c.label)}</option>`).join('');
+    $('company').innerHTML = Object.entries(d.companies).map(([k, c], i) =>
+        `<label><input type="radio" name="company" value="${k}"${i ? '' : ' checked'}>${esc(c.label.replace('Atenvia ', ''))}</label>`).join('');
     $('company').addEventListener('change', fillPeople);
     $('person').addEventListener('change', pickPerson);
     fields.forEach(f => $(f).addEventListener('input', update));
     $('copySig').addEventListener('click', copySignature);
-    $('copyHtml').addEventListener('click', () => navigator.clipboard.writeText(currentSignature)
-        .then(() => showToast('HTML kód byl zkopírován!'), () => showToast('Nepodařilo se zkopírovat HTML kód', false)));
+    $('copyHtml').addEventListener('click', e => navigator.clipboard.writeText(currentSignature).then(() => flash(e.target, true), () => flash(e.target, false)));
     fillPeople();
-}).catch(() => { $('signaturePreview').textContent = 'Nepodařilo se načíst data.json (stránku je třeba otevřít přes http, ne file://).'; });
+}).catch(() => { $('preview').textContent = 'Nepodařilo se načíst data.json.'; });
 </script>
 </body>
 </html>
