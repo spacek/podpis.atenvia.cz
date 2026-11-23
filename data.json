@@ -1,0 +1,26 @@
+{
+  "companies": {
+    "holding":     { "label": "Atenvia Holding",     "web": "atenvia.cz",             "logo": "logo-holding.png",     "logoW": 145, "logoH": 32, "shape": null,                    "shapeW": 0,  "legal": "ATENVIA Holding a.s., Karla Engliše 3201/6, Smíchov, 150 00 Praha 5, IČO 29547628" },
+    "technology":  { "label": "Atenvia Technology",  "web": "atenvia-technology.cz",  "logo": "logo-technology.png",  "logoW": 143, "logoH": 48, "shape": "shape-technology.png",  "shapeW": 28, "legal": "" },
+    "energy":      { "label": "Atenvia Energy",      "web": "atenvia-energy.cz",      "logo": "logo-energy.png",      "logoW": 144, "logoH": 48, "shape": "shape-energy.png",      "shapeW": 28, "legal": "ATENVIA Energy s.r.o., Rybná 716/24, Staré Město, 110 00 Praha 1, IČO 24367231" },
+    "development": { "label": "Atenvia Development", "web": "atenvia-development.cz", "logo": "logo-development.png", "logoW": 141, "logoH": 48, "shape": "shape-development.png", "shapeW": 37, "legal": "ATENVIA Development s.r.o., Rybná 716/24, Staré Město, 110 00 Praha 1, IČO 24367249" }
+  },
+  "people": [
+    { "company": "holding",     "name": "Filip Brabenec",      "title": "partner",                       "phone": "+420 776 090 478", "email": "brabenec@atenvia.cz" },
+    { "company": "holding",     "name": "David Ronovský",      "title": "partner",                       "phone": "+420 725 532 710", "email": "ronovsky@atenvia.cz" },
+    { "company": "holding",     "name": "Lukáš Javorský",      "title": "člen správní rady",             "phone": "+420 721 822 748", "email": "javorsky@atenvia.cz" },
+    { "company": "holding",     "name": "Ota Čermák",          "title": "Group CFO",                     "phone": "+420 603 577 902", "email": "cermak@atenvia.cz" },
+    { "company": "energy",      "name": "Andreas Vlk",         "title": "business development",          "phone": "+420 737 221 025", "email": "vlk@atenvia.cz" },
+    { "company": "energy",      "name": "Lenka Tříšková",      "title": "projektový manažer",            "phone": "+420 773 264 262", "email": "triskova@atenvia.cz" },
+    { "company": "energy",      "name": "Tomáš Kváča",         "title": "projektový manažer",            "phone": "+420 723 027 794", "email": "kvaca@atenvia.cz" },
+    { "company": "development", "name": "Roman Šedrla",        "title": "projektový manažer",            "phone": "+420 608 228 194", "email": "sedrla@atenvia.cz" },
+    { "company": "development", "name": "Kateřina Martínková", "title": "marketing a development",       "phone": "+420 603 739 253", "email": "martinkova@atenvia.cz" },
+    { "company": "technology",  "name": "David Vandrovec",     "title": "CEO, jednatel",                 "phone": "+420 603 592 838", "email": "vandrovec@define.cz" },
+    { "company": "technology",  "name": "Martin Michálek",     "title": "projektový manažer",            "phone": "+420 732 163 567", "email": "michalek@define.cz" },
+    { "company": "technology",  "name": "Pavel Nádrazský",     "title": "projektový manažer",            "phone": "+420 777 550 154", "email": "nadrazsky@define.cz" },
+    { "company": "technology",  "name": "Tomáš Novotný",       "title": "projektový a servisní manažer", "phone": "+420 734 618 801", "email": "novotny@define.cz" },
+    { "company": "technology",  "name": "Jan Šmíd",            "title": "servisní technik",              "phone": "+420 608 050 508", "email": "smid@define.cz" },
+    { "company": "technology",  "name": "Jan Lotter",          "title": "obchodně-technický zástupce",   "phone": "+420 793 915 101", "email": "lotter@define.cz" },
+    { "company": "technology",  "name": "Michal Šimon",        "title": "obchodně-technický zástupce",   "phone": "+420 793 915 099", "email": "simon@define.cz" }
+  ]
+}
