@@ -63,7 +63,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Pure: (company config, person) -> e-mail-safe HTML (tables + inline styles only). Reusable for M365 rollout later.
-// The whole shape sits bottom-right of the block, level with the logo.
+// The whole shape sits right next to the logo.
 function renderSignature(c, p) {
     const text = `font-family: Arial, Helvetica, sans-serif; color: ${NAVY}; font-size: 13px; line-height: 20px; white-space: nowrap;`;
     const link = `color: ${NAVY}; text-decoration: none;`;
@@ -77,9 +77,10 @@ function renderSignature(c, p) {
     if (p.phone) rows.push(row(`<a href="tel:${esc(p.phone.replace(/[^+\d]/g, ''))}" style="${link}">${esc(p.phone)}</a>`));
     if (p.email) rows.push(row(`<a href="mailto:${esc(p.email)}" style="${link}">${esc(p.email)}</a>`));
     rows.push(row(`<a href="https://${esc(c.web)}" style="${link}">${esc(c.web)}</a>`));
-    rows.push(row(`<a href="https://${esc(c.web)}">${img(c.logo, c.logoW, c.logoH, c.label)}</a>`, 'padding-top: 18px;'));
-    const shape = c.shape ? `<td width="40" style="width: 40px;"></td><td style="vertical-align: bottom;">${img(c.shape, c.shapeW, c.shapeH, '')}</td>` : '';
-    const body = `<tr><td>${table(`<tr><td width="${c.shape ? 240 : ''}" style="vertical-align: top;${c.shape ? ' width: 240px;' : ''}">${table(rows.join(''))}</td>${shape}</tr>`)}</td></tr>`;
+    const logo = `<a href="https://${esc(c.web)}">${img(c.logo, c.logoW, c.logoH, c.label)}</a>`;
+    // Logo cell has one width for all companies, so the shape keeps its horizontal position.
+    rows.push(row(c.shape ? table(`<tr><td width="145" style="width: 145px;">${logo}</td><td width="16" style="width: 16px;"></td><td style="vertical-align: bottom;">${img(c.shape, c.shapeW, c.shapeH, '')}</td></tr>`) : logo, 'padding-top: 18px;'));
+    const body = `<tr><td>${table(rows.join(''))}</td></tr>`;
     const legal = c.legal ? row(esc(c.legal), 'font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777; padding-top: 12px;') : '';
     return table(body + legal);
 }
@@ -96,7 +97,8 @@ function update() {
 
 // People are listed per company; switching company selects its first person. Free entry ("Vlastní údaje") is last.
 function fillPeople() {
-    const list = data.people.filter(p => p.company === company());
+    const from = data.companies[company()].people || company(); // a company may reuse another one's people
+    const list = data.people.filter(p => p.company === from);
     $('person').innerHTML = list.map(p => `<option value="${data.people.indexOf(p)}">${esc(p.name)}</option>`).join('') + '<option value="">Vlastní údaje</option>';
     pickPerson();
 }
