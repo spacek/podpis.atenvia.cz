@@ -4,7 +4,7 @@
 .SYNOPSIS
     Nastaví schránce v Microsoft 365 (Exchange Online) HTML podpis z generátoru.
 .DESCRIPTION
-    HTML se bere ze schránky (tlačítko „Kopírovat HTML“ na produkční adrese generátoru) nebo ze souboru.
+    HTML se bere ze schránky (tlačítko „Kopírovat HTML“ na https://signature.atenvia.com) nebo ze souboru.
     Platí pro Outlook na webu, nový Outlook a (s roaming signatures) klasický Outlook pro Windows.
     Mobilní Outlook a Apple Mail mají vlastní podpisy, tam se nepropíše.
 .EXAMPLE
@@ -22,8 +22,7 @@ $ErrorActionPreference = 'Stop'
 
 $html = if ($HtmlPath) { Get-Content -Raw $HtmlPath } else { Get-Clipboard -Raw }
 if ($html -notmatch '^\s*<table[\s\S]*</table>\s*$') { throw 'Vstup není HTML podpisu – v generátoru použij „Kopírovat HTML“.' }
-# Adresy obrázků jsou v podpisu natvrdo podle toho, odkud se generátor otevřel.
-if ($html -match 'localhost|127\.0\.0\.1|file://') { throw 'Podpis odkazuje na lokální obrázky – vygeneruj ho z produkční adresy.' }
+if ($html -notmatch 'src="https://signature\.atenvia\.com/img/') { throw 'Podpis nemá obrázky z signature.atenvia.com – vygeneruj ho aktuální verzí generátoru.' }
 if (-not $SkipEmailCheck -and $html -notmatch [regex]::Escape("mailto:$Mailbox")) { throw "Podpis není pro $Mailbox (jiný e-mail v podpisu). Přepiš přes -SkipEmailCheck." }
 
 if (-not (Get-ConnectionInformation)) { Connect-ExchangeOnline -ShowBanner:$false }

@@ -55,9 +55,8 @@
 </div>
 
 <script>
-// ponytail: image URLs are baked into every copied signature and derived from where this page is served —
-// staff must generate signatures from the final production URL, not a preview deployment.
-const IMG_URL = new URL('img/', location.href).href;
+// Image URLs are baked into every copied signature, so they always point at production, wherever this page runs.
+const IMG_URL = 'https://signature.atenvia.com/img/';
 const NAVY = '#21223f';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
