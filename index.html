@@ -81,8 +81,9 @@ function renderSignature(c, p) {
     // Logo cell has one width for all companies, so the shape keeps its horizontal position.
     rows.push(row(c.shape ? table(`<tr><td width="145" style="width: 145px;">${logo}</td><td width="16" style="width: 16px;"></td><td style="vertical-align: bottom;">${img(c.shape, c.shapeW, c.shapeH, '')}</td></tr>`) : logo, 'padding-top: 18px;'));
     const body = `<tr><td>${table(rows.join(''))}</td></tr>`;
-    const legal = c.legal ? row(esc(c.legal), 'font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777; padding-top: 12px;') : '';
-    return table(body + legal);
+    // Wraps only after commas (so "IČO 123" never splits); spacer row instead of padding, which a mobile client dropped.
+    const legal = [c.note, c.legal].filter(Boolean).map(t => row(esc(t).replace(/(?<!,) /g, '&nbsp;'), 'font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; color: #777777;')).join('');
+    return table(body + (legal && row('&nbsp;', 'font-size: 0; line-height: 0; height: 16px;') + legal));
 }
 
 let data, currentSignature = '';
